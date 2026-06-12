@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In2ition AI — Product Mockup Showcase</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --purple: #5C3EBE; --purple-light: #8B75D7; --purple-tint: #EDE9FB;
+  --dark: #0f0b1e; --dark2: #12102a; --dark3: #1C1838;
+  --white: #ffffff; --off: #F7F6FD; --mid: #6B6B80; --light: #E8E6F5;
+  --orange: #E8834A; --green: #3DB87A; --red: #E85050; --teal: #2ec4b6;
+}
+body { background: #0a0818; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #fff; }
+
+.page-header { background: var(--dark2); border-bottom: 1px solid rgba(92,62,190,0.3); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+.page-logo { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.page-logo span { color: var(--purple-light); }
+.page-subtitle { font-size: 12px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+.page-badge { font-size: 10px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: rgba(92,62,190,0.2); border: 1px solid rgba(92,62,190,0.4); color: var(--purple-light); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.intro { max-width: 700px; margin: 48px auto 16px; padding: 0 24px; text-align: center; }
+.intro h2 { font-size: 32px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+.intro p { font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+.nav-pills { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; padding: 24px; }
+.nav-pill { font-size: 11px; font-weight: 600; padding: 6px 16px; border-radius: 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.55); cursor: pointer; text-decoration: none; transition: all 0.2s; }
+.nav-pill:hover { background: rgba(92,62,190,0.2); border-color: rgba(92,62,190,0.4); color: #fff; }
+
+.section { padding: 32px 32px 48px; max-width: 1200px; margin: 0 auto; }
+.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.section-num { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.section-title { font-size: 22px; font-weight: 700; color: #fff; }
+.section-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 28px; margin-left: 44px; }
+.section-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 48px 0; }
+
+/* ── Mock shell ── */
+.mock-shell { background: #13102a; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; overflow: hidden; }
+.mock-topbar { background: #1c1838; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 8px 14px; display: flex; align-items: center; gap: 6px; }
+.mock-dot { width: 8px; height: 8px; border-radius: 50%; }
+.mock-title { font-size: 11px; color: rgba(255,255,255,0.4); margin-left: 6px; font-weight: 500; }
+.mock-body { padding: 16px; }
+
+/* ── Live badge ── */
+.live-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(61,184,122,0.15); border: 1px solid rgba(61,184,122,0.35); border-radius: 12px; padding: 3px 10px; font-size: 10px; color: var(--green); font-weight: 600; margin-bottom: 10px; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+/* ── MOCKUP 1: Homepage hero ── */
+.hero-mock { background: #0f0b1e; border-radius: 14px; overflow: hidden; }
+.hero-nav { background: #1c1838; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.hero-nav-logo { font-size: 14px; font-weight: 700; }
+.hero-nav-logo span { color: var(--purple-light); }
+.hero-nav-links { display: flex; gap: 16px; font-size: 11px; color: rgba(255,255,255,0.4); }
+.hero-nav-btn { background: var(--purple); color: #fff; border: none; padding: 5px 14px; border-radius: 16px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.hero-body { padding: 48px 40px 40px; text-align: center; position: relative; }
+.hero-body::before { content:''; position:absolute; top:-40px; left:50%; transform:translateX(-50%); width:500px; height:300px; background:radial-gradient(ellipse,rgba(92,62,190,0.25) 0%,transparent 70%); pointer-events:none; }
+.hero-eyebrow { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--purple-light); border: 1px solid rgba(139,117,215,0.35); padding: 4px 14px; border-radius: 20px; background: rgba(92,62,190,0.12); margin-bottom: 20px; }
+.hero-h1 { font-size: 42px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+.hero-h1 .ap { color: #a78bf5; }
+.hero-h1 .ao { color: var(--orange); }
+.hero-h1 .ag { color: var(--green); }
+.hero-sub { font-size: 16px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 520px; margin: 0 auto 28px; }
+.hero-ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+.hero-btn-primary { background: var(--purple); color: #fff; border: none; padding: 12px 26px; border-radius: 50px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.hero-btn-ghost { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.18); padding: 12px 24px; border-radius: 50px; font-size: 14px; cursor: pointer; }
+.ticker-section { border-top: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); padding: 14px 0; overflow: hidden; }
+.ticker-label { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-bottom: 12px; }
+.ticker-track-wrap { overflow: hidden; }
+.ticker-track { display: flex; gap: 16px; width: max-content; animation: tick 32s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+.client-pill { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 5px 14px; white-space: nowrap; flex-shrink: 0; }
+.client-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); }
+.client-name { font-size: 11px; color: rgba(255,255,255,0.42); font-weight: 500; }
+@keyframes tick { 0%{transform:translateX(0)}100%{transform:translateX(-50%)} }
+
+/* ── Calling flow ── */
+.call-flow { display: flex; flex-direction: column; gap: 7px; }
+.cf-step { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.06); }
+.cf-step.active { background: rgba(92,62,190,0.18); border-color: rgba(92,62,190,0.45); }
+.cf-step.done { opacity: 0.6; }
+.cf-icon { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.cf-icon.pu { background: rgba(92,62,190,0.3); }
+.cf-icon.gr { background: rgba(61,184,122,0.25); }
+.cf-icon.or { background: rgba(232,131,74,0.25); }
+.cf-icon.bl { background: rgba(74,140,232,0.25); }
+.cf-text { flex: 1; }
+.cf-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.cf-sub { font-size: 10px; color: rgba(255,255,255,0.38); margin-top: 2px; }
+.cf-badge { font-size: 9px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+.cf-badge.live { background: rgba(61,184,122,0.2); color: var(--green); }
+.cf-badge.done-b { background: rgba(92,62,190,0.25); color: var(--purple-light); }
+.cf-badge.next { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.38); }
+
+/* ── Coaching ── */
+.coach-card { background: rgba(255,255,255,0.04); border-radius: 9px; padding: 12px 14px; border: 1px solid rgba(255,255,255,0.07); margin-bottom: 8px; }
+.coach-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.coach-name { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.85); }
+.coach-score { font-size: 22px; font-weight: 700; color: var(--green); }
+.coach-score.mid { color: var(--orange); }
+.score-bar-wrap { height: 5px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+.score-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--purple), var(--purple-light)); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 10px; padding: 2px 9px; border-radius: 12px; font-weight: 500; }
+.tag.g { background: rgba(61,184,122,0.15); color: var(--green); }
+.tag.r { background: rgba(232,80,80,0.15); color: var(--red); }
+.tag.p { background: rgba(139,117,215,0.18); color: var(--purple-light); }
+.insight-box { background: rgba(92,62,190,0.12); border: 1px solid rgba(92,62,190,0.28); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+.insight-label { font-size: 10px; color: var(--purple-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 5px; }
+.insight-text { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.55; font-style: italic; }
+
+/* ── Recruiting pipeline ── */
+.pipeline { display: flex; gap: 10px; }
+.pipe-col { flex: 1; }
+.pipe-col-header { font-size: 9px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 8px; padding: 0 2px; }
+.pipe-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.07); border-radius: 7px; padding: 8px 10px; margin-bottom: 6px; }
+.pipe-card.hl { border-color: rgba(92,62,190,0.4); background: rgba(92,62,190,0.1); }
+.pipe-card.accepted { border-color: rgba(61,184,122,0.4); background: rgba(61,184,122,0.08); }
+.pipe-name { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.8); margin-bottom: 2px; }
+.pipe-meta { font-size: 10px; color: rgba(255,255,255,0.35); }
+.pipe-score { font-size: 13px; font-weight: 700; color: var(--green); float: right; }
+.ai-action { background: rgba(92,62,190,0.15); border: 1px solid rgba(92,62,190,0.3); border-radius: 7px; padding: 6px 10px; margin-bottom: 10px; font-size: 10px; color: var(--purple-light); display: flex; align-items: center; gap: 6px; }
+
+/* ── Engagement ── */
+.eng-person { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 6px; }
+.eng-person.risk { border-color: rgba(232,80,80,0.3); background: rgba(232,80,80,0.06); }
+.eng-person.declining { border-color: rgba(232,131,74,0.25); background: rgba(232,131,74,0.05); }
+.eng-person.stable { border-color: rgba(61,184,122,0.2); }
+.eng-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+.eng-info { flex: 1; }
+.eng-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); }
+.eng-role { font-size: 10px; color: rgba(255,255,255,0.35); }
+.eng-status { font-size: 11px; font-weight: 600; }
+.eng-status.risk { color: var(--red); }
+.eng-status.declining { color: var(--orange); }
+.eng-status.stable { color: var(--green); }
+.alert-banner { background: rgba(232,80,80,0.1); border: 1px solid rgba(232,80,80,0.25); border-radius: 8px; padding: 9px 12px; display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+.alert-text { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+.exit-loop { background: rgba(92,62,190,0.1); border: 1px solid rgba(92,62,190,0.22); border-radius: 8px; padding: 9px 12px; margin-top: 8px; }
+
+/* ── Iris conversation ── */
+.convo { display: flex; flex-direction: column; gap: 6px; }
+.msg { display: flex; gap: 8px; align-items: flex-start; }
+.msg.ai { flex-direction: row-reverse; }
+.avatar { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+.avatar.iris { background: linear-gradient(135deg, var(--purple), var(--purple-light)); color: #fff; }
+.avatar.user { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+.bubble { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 11px; line-height: 1.55; }
+.bubble.iris-b { background: rgba(92,62,190,0.25); border: 1px solid rgba(92,62,190,0.3); color: rgba(255,255,255,0.85); }
+.bubble.user-b { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); }
+.iris-insight { background: rgba(61,184,122,0.08); border: 1px solid rgba(61,184,122,0.2); border-radius: 8px; padding: 8px 12px; display: flex; gap: 8px; align-items: flex-start; margin-top: 4px; }
+.iris-insight-text { font-size: 10px; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+/* ── Grid layouts ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.mock-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 10px; }
+.use-for { margin-top: 10px; font-size: 10px; color: var(--purple-light); font-weight: 600; }
+
+/* ── Print note ── */
+.print-note { max-width: 700px; margin: 0 auto 48px; padding: 16px 24px; background: rgba(92,62,190,0.1); border: 1px solid rgba(92,62,190,0.25); border-radius: 10px; font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; text-align: center; }
+.print-note strong { color: var(--purple-light); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <div class="page-logo">in<span>2</span>ition.ai</div>
+    <div class="page-subtitle">Product Mockup Showcase — Visual Direction Reference</div>
+  </div>
+  <div class="page-badge">Internal · June 2026</div>
+</div>
+
+<div class="intro">
+  <h2>Product visual direction.</h2>
+  <p>These mockups show the visual language for every module and the homepage. Each one is designed to show a process in motion, not a static product screenshot. Use these as the brief for Figma — export as PNG and drop into the live site and presentations.</p>
+</div>
+
+<div class="nav-pills">
+  <a href="#homepage" class="nav-pill">Homepage Hero</a>
+  <a href="#calling" class="nav-pill">Calling</a>
+  <a href="#coaching" class="nav-pill">Coaching</a>
+  <a href="#recruiting" class="nav-pill">Recruiting</a>
+  <a href="#engagement" class="nav-pill">Engagement</a>
+  <a href="#iris" class="nav-pill">Iris</a>
+</div>
+
+<div class="print-note">
+  <strong>How to use this file:</strong> Open in Chrome or Safari for the best render. Screenshot individual sections for Figma reference, or export the whole page as PDF. The ticker animations and live badges are intentional — show them to Joe/dev as intended behaviour.
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 1 — HOMEPAGE HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="homepage">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--purple);">01</div>
+    <div class="section-title">Homepage Hero — Variant A</div>
+  </div>
+  <div class="section-sub">Pain-led. Outcome sub. Dual CTA. Client ticker below.</div>
+
+  <div class="hero-mock">
+    <div class="hero-nav">
+      <div class="hero-nav-logo">in<span>2</span>ition.ai</div>
+      <div class="hero-nav-links"><span>Modules</span><span>Industries</span><span>Platform</span><span>Iris</span><span>About</span></div>
+      <button class="hero-nav-btn">Book a Demo</button>
+    </div>
+    <div class="hero-body">
+      <div class="hero-eyebrow">Always-On Intelligence™</div>
+      <h1 class="hero-h1">Stop losing revenue to<br><span class="ap">missed calls,</span> <span class="ao">slow hires,</span><br>and <span class="ag">invisible turnover.</span></h1>
+      <p class="hero-sub">In2ition connects your calls, recruiting, training, coaching, and engagement in one AI platform — so every frontline conversation compounds into better performance.</p>
+      <div class="hero-ctas">
+        <button class="hero-btn-primary">Book a Demo →</button>
+        <button class="hero-btn-ghost">See How It Works</button>
+      </div>
+    </div>
+    <div class="ticker-section">
+      <div class="ticker-label">Trusted by operators running the frontline</div>
+      <div class="ticker-track-wrap"><div class="ticker-track">
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Logic Health</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Policy Hero Financial</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Detroitwick</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">StriveWell Solutions</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Hunnyverse</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">FTG Imaging</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">The DUI Experts</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Matter Brands</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">1A SmartStart</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Pipeline</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Logic Health</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Policy Hero Financial</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Detroitwick</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">StriveWell Solutions</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Hunnyverse</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">FTG Imaging</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">The DUI Experts</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Matter Brands</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">1A SmartStart</span></div>
+        <div class="client-pill"><div class="client-dot"></div><span class="client-name">Pipeline</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 2 — CALLING MODULE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="calling">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--purple);">02</div>
+    <div class="section-title">In2ition Calling — Live Call Flow</div>
+  </div>
+  <div class="section-sub">Shows the AI handling a call step by step. Active step highlights in purple. Use on: Homepage + Calling module page.</div>
+
+  <div class="two-col">
+    <div>
+      <div class="mock-label">Live call in progress</div>
+      <div class="mock-shell">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#febc2e"></div>
+          <div class="mock-dot" style="background:#28c840"></div>
+          <span class="mock-title">In2ition Calling — Logic Health</span>
+        </div>
+        <div class="mock-body">
+          <div class="live-badge"><div class="live-dot"></div>Live Call · 1:42</div>
+          <div class="call-flow">
+            <div class="cf-step done"><div class="cf-icon gr">📞</div><div class="cf-text"><div class="cf-label">Inbound call received</div><div class="cf-sub">After hours · Returning patient</div></div><span class="cf-badge done-b">Done</span></div>
+            <div class="cf-step done"><div class="cf-icon pu">🤖</div><div class="cf-text"><div class="cf-label">Iris answered in 0.8s</div><div class="cf-sub">Recognised returning caller</div></div><span class="cf-badge done-b">Done</span></div>
+            <div class="cf-step active"><div class="cf-icon or">📅</div><div class="cf-text"><div class="cf-label">Booking appointment</div><div class="cf-sub">Checking availability · Thursday 10am</div></div><span class="cf-badge live">Live</span></div>
+            <div class="cf-step"><div class="cf-icon bl">📋</div><div class="cf-text"><div class="cf-label">Log to CRM + coaching signal</div><div class="cf-sub">Auto-summary on completion</div></div><span class="cf-badge next">Next</span></div>
+            <div class="cf-step"><div class="cf-icon gr">✅</div><div class="cf-text"><div class="cf-label">Smart handoff to human if needed</div><div class="cf-sub">Full transcript included</div></div><span class="cf-badge next">Next</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="use-for">USE FOR: Calling module page hero + homepage mockup</div>
+    </div>
+    <div>
+      <div class="mock-label">Missed call recovery dashboard</div>
+      <div class="mock-shell">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#febc2e"></div>
+          <div class="mock-dot" style="background:#28c840"></div>
+          <span class="mock-title">In2ition Calling — Outcomes Dashboard</span>
+        </div>
+        <div class="mock-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div style="background:rgba(92,62,190,0.12);border:1px solid rgba(92,62,190,0.25);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:26px;font-weight:700;color:#a78bf5;">247</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.38);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">Calls handled</div>
+            </div>
+            <div style="background:rgba(61,184,122,0.08);border:1px solid rgba(61,184,122,0.22);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:26px;font-weight:700;color:#3db87a;">70</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.38);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">Appts booked</div>
+            </div>
+            <div style="background:rgba(232,131,74,0.08);border:1px solid rgba(232,131,74,0.22);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:26px;font-weight:700;color:#e8834a;">22%</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.38);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">Conversion</div>
+            </div>
+          </div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Recent calls</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border-radius:6px;padding:7px 10px;">
+              <div style="font-size:10px;color:rgba(255,255,255,0.35);">2:14pm</div>
+              <div style="flex:1;font-size:11px;color:rgba(255,255,255,0.75);">+1 (847) 555-0192 · After hours</div>
+              <span style="font-size:9px;background:rgba(61,184,122,0.2);color:#3db87a;padding:2px 8px;border-radius:10px;font-weight:600;">Booked</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border-radius:6px;padding:7px 10px;">
+              <div style="font-size:10px;color:rgba(255,255,255,0.35);">1:58pm</div>
+              <div style="flex:1;font-size:11px;color:rgba(255,255,255,0.75);">+1 (312) 555-0847 · FAQ resolved</div>
+              <span style="font-size:9px;background:rgba(92,62,190,0.2);color:#a78bf5;padding:2px 8px;border-radius:10px;font-weight:600;">Resolved</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border-radius:6px;padding:7px 10px;">
+              <div style="font-size:10px;color:rgba(255,255,255,0.35);">1:42pm</div>
+              <div style="flex:1;font-size:11px;color:rgba(255,255,255,0.75);">+1 (708) 555-0234 · Transferred</div>
+              <span style="font-size:9px;background:rgba(232,131,74,0.2);color:#e8834a;padding:2px 8px;border-radius:10px;font-weight:600;">Handoff</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="use-for">USE FOR: Calling module page — proof section</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 3 — INTERACTION COACHING
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="coaching">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--purple-light);">03</div>
+    <div class="section-title">Interaction Coaching — AI Reviews Every Call</div>
+  </div>
+  <div class="section-sub">Shows a rep scorecard with behaviour tags and AI coaching signal. Use on: Homepage + Coaching module page.</div>
+
+  <div class="mock-shell">
+    <div class="mock-topbar">
+      <div class="mock-dot" style="background:#ff5f57"></div>
+      <div class="mock-dot" style="background:#febc2e"></div>
+      <div class="mock-dot" style="background:#28c840"></div>
+      <span class="mock-title">Interaction Coaching — StriveWell Solutions</span>
+    </div>
+    <div class="mock-body">
+      <div class="two-col">
+        <div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">Today's calls — 8 reviewed</div>
+          <div class="coach-card">
+            <div class="coach-top"><span class="coach-name">Marcus T. · Inbound · 4m 12s</span><span class="coach-score">87</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:87%"></div></div>
+            <div class="tags"><span class="tag g">Strong opener</span><span class="tag g">Objection handled</span><span class="tag r">Didn't close for appt</span><span class="tag p">Empathy: 9/10</span></div>
+          </div>
+          <div class="coach-card" style="opacity:0.7;">
+            <div class="coach-top"><span class="coach-name">Priya K. · Outbound · 2m 58s</span><span class="coach-score mid">64</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:64%;background:linear-gradient(90deg,#e8834a,#f5b080)"></div></div>
+            <div class="tags"><span class="tag r">Rushed close</span><span class="tag r">Script deviation</span><span class="tag g">Clear articulation</span></div>
+          </div>
+          <div class="coach-card" style="opacity:0.5;">
+            <div class="coach-top"><span class="coach-name">Dev R. · Inbound · 6m 04s</span><span class="coach-score">91</span></div>
+            <div class="score-bar-wrap"><div class="score-bar" style="width:91%"></div></div>
+            <div class="tags"><span class="tag g">Asked for appointment</span><span class="tag g">Personalised greeting</span><span class="tag g">Recap at end</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">AI coaching signal</div>
+          <div class="insight-box">
+            <div class="insight-label">🤖 Coaching signal — Priya K.</div>
+            <div class="insight-text">"Top performers at StriveWell ask a qualifying question within the first 45 seconds. Priya averaged 2m 10s on her last 5 calls. Recommended drill: objection-to-question turnaround exercise."</div>
+          </div>
+          <div style="margin-top:12px;background:rgba(61,184,122,0.08);border:1px solid rgba(61,184,122,0.2);border-radius:8px;padding:10px 12px;">
+            <div style="font-size:10px;color:#3db87a;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px;">Top performer pattern — Dev R.</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.65);font-style:italic;line-height:1.55;">"Dev opens with the customer's name and last interaction within 8 seconds — 3× higher satisfaction score than team average. Replicating this pattern across team."</div>
+          </div>
+          <div style="margin-top:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;">
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Team average this week</div>
+            <div style="display:flex;gap:16px;">
+              <div style="text-align:center;"><div style="font-size:20px;font-weight:700;color:#a78bf5;">76</div><div style="font-size:9px;color:rgba(255,255,255,0.3);">Avg score</div></div>
+              <div style="text-align:center;"><div style="font-size:20px;font-weight:700;color:#3db87a;">100%</div><div style="font-size:9px;color:rgba(255,255,255,0.3);">Coached</div></div>
+              <div style="text-align:center;"><div style="font-size:20px;font-weight:700;color:#e8834a;">+12pt</div><div style="font-size:9px;color:rgba(255,255,255,0.3);">vs last month</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="use-for">USE FOR: Coaching module page hero + homepage (right-side mockup)</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 4 — RECRUITING PIPELINE
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="recruiting">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange);">04</div>
+    <div class="section-title">In2ition Recruiting — AI Screening Pipeline</div>
+  </div>
+  <div class="section-sub">Shows AI screening candidates in real time, surfacing a shortlist. Use on: Recruiting module page.</div>
+
+  <div class="mock-shell">
+    <div class="mock-topbar">
+      <div class="mock-dot" style="background:#ff5f57"></div>
+      <div class="mock-dot" style="background:#febc2e"></div>
+      <div class="mock-dot" style="background:#28c840"></div>
+      <span class="mock-title">In2ition Recruiting — Matter Brands</span>
+    </div>
+    <div class="mock-body">
+      <div class="ai-action">🤖 AI screened 47 applicants in the last 2 hours — shortlist ready for review</div>
+      <div class="pipeline">
+        <div class="pipe-col">
+          <div class="pipe-col-header">Applied · 47</div>
+          <div class="pipe-card"><div class="pipe-name">Jordan M.</div><div class="pipe-meta">Applied 2 min ago · Contacted instantly</div></div>
+          <div class="pipe-card"><div class="pipe-name">Sarah L.</div><div class="pipe-meta">Screening in progress · 3m ago</div></div>
+          <div class="pipe-card" style="opacity:0.45;"><div class="pipe-name">+44 more</div><div class="pipe-meta">AI handling · No recruiter needed</div></div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-header">Shortlisted · 3</div>
+          <div class="pipe-card hl"><div class="pipe-score">94</div><div class="pipe-name">Alex R.</div><div class="pipe-meta">Top match · Available today</div></div>
+          <div class="pipe-card hl"><div class="pipe-score">88</div><div class="pipe-name">Dana K.</div><div class="pipe-meta">Interview today · Strong fit</div></div>
+          <div class="pipe-card hl"><div class="pipe-score">82</div><div class="pipe-name">Chris W.</div><div class="pipe-meta">Scheduled · Tomorrow 10am</div></div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-header">Offer · 1</div>
+          <div class="pipe-card accepted"><div class="pipe-name" style="color:#3db87a;">Marcus T.</div><div class="pipe-meta">Accepted · Starts Monday</div></div>
+          <div style="margin-top:10px;background:rgba(61,184,122,0.08);border:1px solid rgba(61,184,122,0.2);border-radius:7px;padding:8px 10px;">
+            <div style="font-size:10px;color:#3db87a;font-weight:600;margin-bottom:3px;">Time to hire</div>
+            <div style="font-size:20px;font-weight:700;color:#3db87a;">3 days</div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.35);">vs 14 day industry avg</div>
+          </div>
+        </div>
+        <div class="pipe-col">
+          <div class="pipe-col-header">Exit intel</div>
+          <div style="background:rgba(92,62,190,0.1);border:1px solid rgba(92,62,190,0.22);border-radius:7px;padding:10px;">
+            <div style="font-size:10px;color:#a78bf5;font-weight:700;margin-bottom:5px;">From last 3 exits</div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.55);line-height:1.5;font-style:italic;">"Lack of recognition" cited by 2 of 3. Recruiting brief updated: screen for candidates who value structured feedback.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="use-for">USE FOR: Recruiting module page hero — show the pipeline, not just the feature</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 5 — EMPLOYEE ENGAGEMENT
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="engagement">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green);">05</div>
+    <div class="section-title">Employee Engagement — Sentiment Intelligence</div>
+  </div>
+  <div class="section-sub">Shows at-risk employee flagged before they resign. The exit loop feeding back into recruiting. Use on: Engagement module page + homepage.</div>
+
+  <div class="two-col">
+    <div>
+      <div class="mock-label">Team sentiment — this week</div>
+      <div class="mock-shell">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#febc2e"></div>
+          <div class="mock-dot" style="background:#28c840"></div>
+          <span class="mock-title">Employee Engagement — Hunnyverse</span>
+        </div>
+        <div class="mock-body">
+          <div class="eng-person risk">
+            <div class="eng-avatar" style="background:rgba(232,80,80,0.2);color:#e85050;">JT</div>
+            <div class="eng-info"><div class="eng-name">Jamie T.</div><div class="eng-role">Floor Associate · 8 months</div></div>
+            <div class="eng-status risk">⚠ At risk</div>
+          </div>
+          <div class="eng-person declining">
+            <div class="eng-avatar" style="background:rgba(232,131,74,0.2);color:#e8834a;">MR</div>
+            <div class="eng-info"><div class="eng-name">Maria R.</div><div class="eng-role">Shift Lead · 1.2 years</div></div>
+            <div class="eng-status declining">↓ Declining</div>
+          </div>
+          <div class="eng-person stable">
+            <div class="eng-avatar" style="background:rgba(61,184,122,0.2);color:#3db87a;">DK</div>
+            <div class="eng-info"><div class="eng-name">David K.</div><div class="eng-role">Sales Lead · 2.4 years</div></div>
+            <div class="eng-status stable">✓ Stable</div>
+          </div>
+          <div class="eng-person stable">
+            <div class="eng-avatar" style="background:rgba(139,117,215,0.2);color:#8b75d7;">SL</div>
+            <div class="eng-info"><div class="eng-name">Sofia L.</div><div class="eng-role">Trainer · 3.1 years</div></div>
+            <div class="eng-status stable">✓ Stable</div>
+          </div>
+          <div class="alert-banner">
+            <span style="font-size:16px;">🚨</span>
+            <div class="alert-text"><strong style="color:#e85050;">Jamie T.</strong> — 3 consecutive sentiment drops over 4 weeks. Mentions of "not being heard" in last pulse check. Recommend manager check-in before end of this week.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="mock-label">Exit intelligence loop</div>
+      <div class="mock-shell">
+        <div class="mock-topbar">
+          <div class="mock-dot" style="background:#ff5f57"></div>
+          <div class="mock-dot" style="background:#febc2e"></div>
+          <div class="mock-dot" style="background:#28c840"></div>
+          <span class="mock-title">Exit Intelligence — Feeds Recruiting</span>
+        </div>
+        <div class="mock-body">
+          <div class="exit-loop">
+            <div style="font-size:10px;color:#a78bf5;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px;">Exit interview summary · Last 30 days</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:10px;">3 exits. Common themes: <strong style="color:#fff;">"lack of recognition"</strong> (2/3), <strong style="color:#fff;">"no career visibility"</strong> (2/3), <strong style="color:#fff;">"inconsistent manager"</strong> (1/3).</div>
+            <div style="height:1px;background:rgba(255,255,255,0.08);margin:10px 0;"></div>
+            <div style="font-size:10px;color:#3db87a;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;">Actions triggered</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="font-size:10px;color:rgba(255,255,255,0.6);display:flex;gap:6px;align-items:flex-start;">
+                <span style="color:#3db87a;">→</span> Recruiting brief updated: screen for candidates who value structured feedback
+              </div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.6);display:flex;gap:6px;align-items:flex-start;">
+                <span style="color:#3db87a;">→</span> Training flag added: manager communication module assigned
+              </div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.6);display:flex;gap:6px;align-items:flex-start;">
+                <span style="color:#3db87a;">→</span> Coaching brief updated: recognition language patterns tracked
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="text-align:center;"><div style="font-size:24px;font-weight:700;color:#3db87a;">25%</div><div style="font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">Lower turnover</div></div>
+            <div style="text-align:center;"><div style="font-size:24px;font-weight:700;color:#a78bf5;">~100%</div><div style="font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">Exit completion</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="use-for">USE FOR: Engagement module page — left: team sentiment, right: exit intelligence loop showing the compounding story</div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 6 — IRIS
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="section" id="iris">
+  <div class="section-header">
+    <div class="section-num" style="background:linear-gradient(135deg,#5C3EBE,#3DB87A);">✨</div>
+    <div class="section-title">Iris — Live Conversation Participant</div>
+  </div>
+  <div class="section-sub">Shows Iris actively participating in a live call — not just recording. Surfaces a coaching insight in real time. Use on: Iris page + Coaching module page.</div>
+
+  <div class="mock-shell">
+    <div class="mock-topbar">
+      <div class="mock-dot" style="background:#ff5f57"></div>
+      <div class="mock-dot" style="background:#febc2e"></div>
+      <div class="mock-dot" style="background:#28c840"></div>
+      <span class="mock-title">Iris — Live Session · Policy Hero Financial</span>
+    </div>
+    <div class="mock-body">
+      <div class="two-col">
+        <div>
+          <div class="live-badge"><div class="live-dot"></div>Iris active · Participating live</div>
+          <div class="convo">
+            <div class="msg">
+              <div class="avatar user">RC</div>
+              <div class="bubble user-b">"We're currently using an answering service for after-hours calls but the quality is really inconsistent."</div>
+            </div>
+            <div class="msg ai">
+              <div class="avatar iris">I</div>
+              <div class="bubble iris-b">"That's really common — answering services take messages, they don't resolve calls. With In2ition, the AI handles the full conversation: qualifies, books, and hands off with full context. Want to see what that looks like live?"</div>
+            </div>
+            <div class="msg">
+              <div class="avatar user">RC</div>
+              <div class="bubble user-b">"Yes — and what does it cost compared to what we're paying now?"</div>
+            </div>
+            <div class="msg ai">
+              <div class="avatar iris">I</div>
+              <div class="bubble iris-b">"Typical answering services run $1.50–$2.50/min. At your call volume that's likely $3–5K/mo. In2ition Calling is $500/mo flat — 24/7, including Saturday night claims calls."</div>
+            </div>
+            <div class="iris-insight">
+              <span style="font-size:16px;">💡</span>
+              <div class="iris-insight-text"><strong style="color:#3db87a;">Iris insight:</strong> Cost objection handled effectively. Prospect is in insurance — HIPAA compliance add-on is a strong next point. Recommend transitioning to ROI calculator.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:10px;">Session intelligence</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;">
+              <div style="font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Objection type</div>
+              <div style="font-size:13px;font-weight:600;color:#fff;">Cost / pricing</div>
+              <div style="font-size:10px;color:#3db87a;margin-top:2px;">✓ Handled with math comparison</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;">
+              <div style="font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Engagement score</div>
+              <div style="font-size:13px;font-weight:600;color:#a78bf5;">High interest · Decision stage</div>
+            </div>
+            <div style="background:rgba(92,62,190,0.1);border:1px solid rgba(92,62,190,0.25);border-radius:8px;padding:10px 12px;">
+              <div style="font-size:10px;color:#a78bf5;font-weight:700;margin-bottom:5px;">Next best action</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5;">Open ROI calculator. Mention HIPAA compliance layer for insurance verticals. Offer to run a 15-minute live demo on their existing stack.</div>
+            </div>
+            <div style="background:rgba(61,184,122,0.08);border:1px solid rgba(61,184,122,0.2);border-radius:8px;padding:10px 12px;">
+              <div style="font-size:10px;color:#3db87a;font-weight:700;margin-bottom:3px;">How this differs from Fireflies</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);line-height:1.5;">Fireflies would produce a transcript after this call. Iris is contributing to it right now — and the insights feed coaching, training, and retention automatically.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="use-for">USE FOR: Iris page hero + Coaching module page — shows participation, not observation. Key differentiator vs Fireflies/Otter.ai.</div>
+</div>
+
+<div style="border-top:1px solid rgba(255,255,255,0.06);margin-top:48px;padding:24px 32px;text-align:center;">
+  <p style="font-size:11px;color:rgba(255,255,255,0.25);">In2ition AI · Product Mockup Showcase · Internal / Confidential · June 2026</p>
+</div>
+
+</body>
+</html>
